@@ -7,7 +7,7 @@
 [![Python](https://img.shields.io/badge/Python-3.12%2B-blue)](https://www.python.org/)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
-## Project Overview
+## Overview
 
 RespiraQA is an educational biomedical engineering and software QA project
 for respiratory audio preprocessing, annotated respiratory-cycle
@@ -46,7 +46,7 @@ and annotations are **never committed** to this repository; `data/raw/`,
 deterministic fixture (`tests/fixtures/synthetic/`) with no real patient
 data is committed for tests and for the demo pipeline.
 
-## Architecture
+## Technical Architecture
 
 See `docs/architecture.md` for the full data-flow diagram. In short:
 
@@ -161,6 +161,23 @@ See `docs/limitations.md`. Highlights: small/imbalanced database,
 subjective annotations, high variance of single-split evaluation with few
 patients, uncalibrated probabilities, and the fact that controlled signal
 corruption is not clinical validation.
+
+## Future Work
+
+- Compare additional classical models (gradient boosting, SVM).
+- Evaluate a CNN or other audio model on spectrograms.
+- Add explainability (feature importance, error analysis by patient).
+- Evaluate on an additional appropriately licensed dataset.
+- Build an optional interactive visualization interface.
+
+## Reproducibility
+
+- **Configuration:** All parameters are defined in YAML config files under `config/`.
+- **Version control:** All code, scripts, and configuration files are tracked in Git.
+- **Environment:** Reproducible environment via `requirements.txt` and `requirements-dev.txt`; Python 3.12+.
+- **Data:** Raw data is not included; a synthetic fixture is committed for testing and demonstration.
+- **CI:** GitHub Actions runs Ruff + full test suite on each push/PR, ensuring reproducibility.
+- **Documentation:** `docs/architecture.md` and `docs/limitations.md` describe the pipeline and known limitations.
 
 ## Future Work
 
